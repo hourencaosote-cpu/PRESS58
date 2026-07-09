@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  /* PRESS 58 — スマッシュバーガー(Cream × Hot Red × Black × Mustard) */
+  --color-bg: #F3EBD8;
+  --color-surface: #EAE0C8;
+  --color-ink: #171310;
+  --color-mute: #5C5245;
+  --color-line: #D6CBB2;
+  --color-accent: #E0311A;
+  --color-accent-hover: #C22610;
+  --color-accent-ink: #F3EBD8;
+  --color-mustard: #E2A32B;
+  --color-black: #171310;
+
+  --font-sans: "Noto Sans JP", sans-serif;
+  --font-display: "Anton", "Noto Sans JP", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+}
+
+::selection {
+  background: #e0311a;
+  color: #f3ebd8;
+}
+
+:focus-visible {
+  outline: 3px solid #e0311a;
+  outline-offset: 2px;
+}
+
+/* Anton の巨大見出し(圧縮した大文字) */
+.slam {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* 流れるブランドマーキー(シグネチャー) */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 写真の上に文字をのせるときの可読性グラデーション */
+.photo-scrim {
+  background: linear-gradient(to top, rgba(23, 19, 16, 0.82) 0%, rgba(23, 19, 16, 0.35) 42%, rgba(23, 19, 16, 0) 72%);
+}
+.photo-scrim-soft {
+  background: linear-gradient(to top, rgba(23, 19, 16, 0.6) 0%, rgba(23, 19, 16, 0) 60%);
+}
+
+/* 写真をわずかにブランド色へ寄せる（使いすぎない） */
+.photo-warm {
+  filter: saturate(1.05) contrast(1.03);
+}
+
+/* スクロールで写真がゆっくり寄る（Home の Hero だけ。reduced-motion で停止） */
+@keyframes slow-zoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.12); }
+}
+.ken-burns {
+  animation: slow-zoom 18s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee { animation: none; }
+  .ken-burns { animation: none; transform: none; }
+}
